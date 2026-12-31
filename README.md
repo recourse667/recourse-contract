@@ -117,6 +117,26 @@ See [SECURITY.md](SECURITY.md). Release relies only on the payer's acceptance: a
 receive the work, withhold `release`, and take the refund after the deadline. Sellers should
 price that in; dispute resolution and delivery attestations are not part of this MVP.
 
+## Documentation
+
+Full documentation (GitBook source in [docs/](docs/README.md), root set by `.gitbook.yaml`):
+
+| Topic | Page |
+|---|---|
+| Concepts and worked numbers (deadline boundaries, custody accounting, TTL arithmetic) | [docs/concepts.md](docs/concepts.md) |
+| Run the tests, build the Wasm, testnet walkthrough | [docs/quick-start.md](docs/quick-start.md) |
+| Every function with its auth rule and check order | [docs/reference/contract.md](docs/reference/contract.md) |
+| Error codes 1 to 11, with cause and fix | [docs/reference/errors.md](docs/reference/errors.md) |
+| Events (topics and data) | [docs/reference/events.md](docs/reference/events.md) |
+| Storage keys, TTL, archival and restoration | [docs/reference/storage-and-ttl.md](docs/reference/storage-and-ttl.md) |
+| Calling the contract with `stellar contract invoke` | [docs/guides/integration.md](docs/guides/integration.md) |
+| Security review guide and threat model | [docs/guides/reviewers.md](docs/guides/reviewers.md) |
+| Keepers and relayers | [docs/guides/keepers.md](docs/guides/keepers.md) |
+| Developer guide: setup, tests and CI, shared vectors, extending, release | [docs/developer/setup.md](docs/developer/setup.md) |
+| FAQ and troubleshooting | [docs/faq.md](docs/faq.md), [docs/troubleshooting.md](docs/troubleshooting.md) |
+
+The HTTP side is documented in the [middleware docs](https://github.com/recourse667/recourse-middleware/tree/main/docs).
+
 ## Maintainer
 
 [recourse667](https://github.com/recourse667)
