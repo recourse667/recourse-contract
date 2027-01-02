@@ -119,6 +119,11 @@ price that in; dispute resolution and delivery attestations are not part of this
 
 ## Documentation
 
+Documentation sites:
+
+- [Recourse project documentation](https://joseph-6.gitbook.io/recourse-documentation/): how the contract and middleware fit together, money and risk, roadmap
+- [Recourse contract documentation](https://joseph-6.gitbook.io/recourse-contract-documentation/): this repository's `docs/` folder
+
 Full documentation (GitBook source in [docs/](docs/README.md), root set by `.gitbook.yaml`):
 
 | Topic | Page |
