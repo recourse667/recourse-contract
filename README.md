@@ -1,5 +1,10 @@
 # recourse-contract
 
+[![CI](https://github.com/recourse667/recourse-contract/actions/workflows/ci.yml/badge.svg)](https://github.com/recourse667/recourse-contract/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/recourse667/recourse-contract)](https://github.com/recourse667/recourse-contract/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-GitBook-blue)](https://joseph-6.gitbook.io/recourse-contract-documentation/)
+
 Soroban escrow that gives Stellar x402-style API buyers a refund path when a paid job misses
 its deadline.
 
