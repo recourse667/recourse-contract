@@ -134,3 +134,78 @@ Test command: `stellar contract build && cargo test -- --nocapture`
 ### Tech Stack
 
 Rust, soroban-sdk 30
+
+---
+
+## feat(examples): keeper script for refunds and TTL bumps
+
+- Complexity: Medium
+- Type: feature
+
+### Summary
+
+Refunds are callable, not automatic, and long-deadline escrows need `bump` to stay live. The [keepers guide](guides/keepers.md) describes the loop but the repository ships no script. Add `examples/keeper.sh` that reads a list of request IDs, calls `get`, relays `refund` once the ledger time reaches the deadline, and calls `bump` when the deadline is more than 6 days away.
+
+Implementation hints: Use `stellar contract invoke` as in `examples/testnet.sh`. Read the latest ledger close time from RPC, not the local clock. Treat error 6 (`NotFunded`) as already settled and error 8 (`DeadlineNotReached`) as "try later".
+
+### Acceptance Criteria
+
+- [ ] On testnet, one escrow past its deadline is refunded and one escrow with a far deadline is bumped in a single run.
+- [ ] The keepers guide links the script and lists its inputs.
+- [ ] CI checks pass
+
+Test command: `bash -n examples/keeper.sh && cargo test`
+
+### Tech Stack
+
+Bash, stellar-cli 30
+
+---
+
+## ci(release): attach the Wasm and its sha256 to tagged releases
+
+- Complexity: Trivial
+- Type: ci
+
+### Summary
+
+Reviewers who want to check a deployed contract against the source need the exact Wasm. Add a workflow that runs on `v*` tags, builds with `stellar contract build`, and uploads `recourse_contract.wasm` with a `sha256sum` file to the GitHub release.
+
+Implementation hints: Reuse the stellar-cli install step from `.github/workflows/ci.yml`. Compare the hash with `stellar contract info` output for a deployed contract in the release notes.
+
+### Acceptance Criteria
+
+- [ ] Pushing a tag creates a release with the Wasm and a matching sha256 file.
+- [ ] `docs/developer/extending.md` describes the release step.
+- [ ] CI checks pass
+
+Test command: `stellar contract build && sha256sum target/wasm32v1-none/release/recourse_contract.wasm`
+
+### Tech Stack
+
+GitHub Actions, stellar-cli 30
+
+---
+
+## test(local): run the example flow against a local Quickstart network
+
+- Complexity: Medium
+- Type: test
+
+### Summary
+
+The contract has one recorded testnet run and `examples/testnet.sh` has never been run end to end. Add a CI job that starts the `stellar/quickstart` container in local mode, funds two keys with its friendbot, and runs the accepted path of the example script against it.
+
+Implementation hints: Make the network name configurable in `examples/testnet.sh` (it is hard-coded to `testnet`). Keep the job separate from the main test job so a container failure does not hide unit test results.
+
+### Acceptance Criteria
+
+- [ ] The job deploys, opens and releases an escrow on a local network and fails if any step fails.
+- [ ] `docs/reference/compatibility.md` marks local Quickstart as exercised.
+- [ ] CI checks pass
+
+Test command: `STELLAR_NETWORK=local STELLAR_SOURCE_ACCOUNT=buyer SELLER_KEY=seller ./examples/testnet.sh`
+
+### Tech Stack
+
+GitHub Actions, Docker, stellar-cli 30

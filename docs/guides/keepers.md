@@ -62,4 +62,4 @@ See the [middleware integrator guide](https://github.com/recourse667/recourse-mi
 
 ## Not provided yet
 
-An off-the-shelf keeper (event-driven refund and bump service) is future work. Automatic refunds do not exist: if nobody relays, the funds stay in custody, safe but unclaimed, until someone does.
+An off-the-shelf keeper (event-driven refund and bump service) is future work. A first step, a keeper script under `examples/`, is an open [Wave issue](../wave-issues.md). Automatic refunds do not exist: if nobody relays, the funds stay in custody, safe but unclaimed, until someone does.
